@@ -9,7 +9,7 @@ in_path <- "data/processed/retail_sales_clean.parquet"
 out_path <- "outputs/model_metrics.json"
 dir.create(dirname(out_path), recursive = TRUE, showWarnings = FALSE)
 
-df <- read_parquet(in_path) %>%
+df <- read_parquet(in_path) |>
   mutate(
     product_category = as.factor(product_category),
     gender = as.factor(gender),
@@ -37,8 +37,11 @@ for (k in 1:5) {
   oof_probs[folds == k] <- predict(fit, newdata = val_df, type = "response")
 }
 
-roc_obj <- roc(response = df$high_value_basket, predictor = oof_probs, quiet = TRUE)
-auc_val <- as.numeric(auc(roc_obj))
+roc_obj <- roc(
+  response = df$high_value_basket,
+  predictor = oof_probs,
+  quiet = TRUE
+)
 
 metrics <- list(
   n_rows = nrow(df),

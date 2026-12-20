@@ -11,8 +11,8 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 df <- read_parquet(in_path)
 
 # Category summary
-category_summary <- df %>%
-  group_by(product_category) %>%
+category_summary <- df |>
+  group_by(product_category) |>
   summarise(
     transactions = n(),
     revenue = sum(total_amount),
@@ -21,12 +21,11 @@ category_summary <- df %>%
     avg_qty = round(mean(quantity), 2),
     high_value_rate = round(mean(high_value_basket), 4),
     .groups = "drop"
-  ) %>%
+  ) |>
   arrange(desc(revenue))
 
-# Gender & age band summary
-segment_summary <- df %>%
-  group_by(gender, age_band) %>%
+segment_summary <- df |>
+  group_by(gender, age_band) |>
   summarise(
     transactions = n(),
     revenue = sum(total_amount),
@@ -35,10 +34,24 @@ segment_summary <- df %>%
     .groups = "drop"
   )
 
-# Non-parametric hypothesis tests (Total Amount is skewed: mean $456 vs median $135)
+# Gender & age band summary
+segment_summary <- df |>
+  group_by(gender, age_band) |>
+  summarise(
+    transactions = n(),
+    revenue = sum(total_amount),
+    median_order = round(median(total_amount), 2),
+    high_value_rate = round(mean(high_value_basket), 4),
+    .groups = "drop"
+  )
+
+# Non-parametric tests (skewed Total Amount: mean $456 vs median $135)
 kw_cat <- kruskal.test(total_amount ~ product_category, data = df)
 kw_age <- kruskal.test(total_amount ~ age_band, data = df)
-wilcox_gender <- wilcox.test(total_amount ~ gender, data = df)
+wilcox_gender <- wilcox.test(
+  total_amount ~ gender,
+  data = df
+)
 
 test_results <- data.frame(
   test = c(
