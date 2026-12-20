@@ -218,17 +218,17 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    S1["1. Rscript ingest_to_parquet.R"] --> S2["2. Rscript eda_and_tests.R"]
-    S2 --> S3["3. Rscript baseline_auc.R"]
+    S1["1. Rscript spark/ingest_to_parquet.R"] --> S2["2. Rscript r/eda_and_tests.R"]
+    S2 --> S3["3. Rscript r/baseline_auc.R"]
     S3 --> S4["4. Run the contract test"]
 ```
 
 Place the raw file at `data/raw/retail_sales_dataset.csv`, then run everything **from the project root**:
 
 ```bash
-Rscript ingest_to_parquet.R
-Rscript eda_and_tests.R
-Rscript baseline_auc.R
+Rscript spark/ingest_to_parquet.R
+Rscript r/eda_and_tests.R
+Rscript r/baseline_auc.R
 Rscript -e 'testthat::test_file("tests/test_contract.R")'
 ```
 
@@ -253,10 +253,14 @@ flowchart TD
     o --> o2[segment_summary.csv]
     o --> o3[hypothesis_tests.csv]
     o --> o4[model_metrics.json]
-    root --> s1[ingest_to_parquet.R]
-    root --> s2[eda_and_tests.R]
-    root --> s3[baseline_auc.R]
+    root --> sp[spark/]
+    sp --> s1[ingest_to_parquet.R]
+    root --> r[r/]
+    r --> s2[eda_and_tests.R]
+    r --> s3[baseline_auc.R]
     root --> t[tests/test_contract.R]
+    root --> gh[.github/workflows/]
+    gh --> ci[CI workflow]
     root --> l[LICENSE]
 ```
 
