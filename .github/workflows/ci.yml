@@ -1,0 +1,25 @@
+name: R & Spark Data Contract CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.4.1"
+      - name: Install R packages
+        run: |
+          Rscript -e 'install.packages(c("arrow","dplyr","lubridate","readr","jsonlite","pROC","testthat"), repos="https://cloud.r-project.org")'
+      - name: Run ingestion, EDA, baseline AUC, and contract test
+        run: |
+          Rscript spark/ingest_to_parquet.R
+          Rscript r/eda_and_tests.R
+          Rscript r/baseline_auc.R
+          Rscript -e 'testthat::test_file("tests/test_contract.R")'

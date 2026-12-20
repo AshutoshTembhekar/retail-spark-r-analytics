@@ -1,0 +1,4 @@
+test,statistic,p_value
+Kruskal-Wallis: total_amount ~ product_category,0.0553,0.9727
+Kruskal-Wallis: total_amount ~ age_band,0.4607,0.7943
+Wilcoxon rank-sum: total_amount ~ gender,126263.5,0.7731

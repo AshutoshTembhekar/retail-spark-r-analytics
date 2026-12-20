@@ -1,0 +1,4 @@
+product_category,transactions,revenue,mean_order,median_order,avg_qty,high_value_rate
+Electronics,342,156905,458.79,150,2.48,0.2661
+Clothing,351,155580,443.25,120,2.55,0.2479
+Beauty,307,143515,467.48,120,2.51,0.2801

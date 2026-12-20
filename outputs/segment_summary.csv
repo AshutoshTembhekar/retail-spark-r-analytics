@@ -1,0 +1,7 @@
+gender,age_band,transactions,revenue,median_order,high_value_rate
+Female,18-29,129,63525,150,0.2868
+Female,30-44,157,77210,150,0.2994
+Female,45-64,224,92105,120,0.2411
+Male,18-29,122,59630,150,0.2951
+Male,30-44,151,68210,150,0.2384
+Male,45-64,217,95320,120,0.2488
